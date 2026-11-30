@@ -1,8 +1,14 @@
 # FB Primary School
 
-[Live website](https://fb-primary-school-mutare.the-tasseoma-1204.chatgpt.site) · [GitHub repository](https://github.com/andrewmadume/fb-primary-school)
+Public GitHub Pages address: https://andrewmadume.github.io/fb-primary-school/
 
-The live website currently has owner-private access and requires ChatGPT sign-in. This repository stores the complete website source. GitHub Actions runs build and enquiry checks on pushes and pull requests; it does not publish the site. GitHub Pages alone cannot run the secure email Worker.
+## GitHub Pages deployment
+
+In repository Settings → Pages, set Build and deployment → Source to GitHub Actions. The Deploy GitHub Pages workflow tests, builds and publishes the static website on pushes to main. If the initial run fails because Pages is not yet enabled, re-run it after enabling this setting.
+
+Build locally with `npm run build:pages`; preview with `node scripts/preview-pages.mjs` at http://127.0.0.1:4174/fb-primary-school/. Static output is in `dist/pages`, including direct entry pages and a 404 fallback. The project subpath is configured in `scripts/build.mjs`.
+
+GitHub Pages cannot run the secure server-side email endpoint. This build does not send form data to a private backend: it explains that email is unavailable. WhatsApp works when the school number in `src/config.ts` is configured. No email credentials belong in GitHub Pages or browser code. The existing Worker build remains available through `npm run build` for server-enabled hosting.
 
 
 React + TypeScript + Tailwind CSS, deployed as a self-contained Cloudflare Worker. Lucide icons. All school facts are from the supplied brief. Photography is illustrative and labelled. News is intentionally empty until genuine articles are supplied.
